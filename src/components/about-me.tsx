@@ -9,7 +9,7 @@ export default function AboutMe() {
       </div>
       <div className="text-lg text-black font-light sm:w-[70%] w-[90%] text-justify space-y-4">
         <p>
-          I’m a passionate problem-solver who thrives on real-world challenges. I believe that every problem has a solution it's just about applying the right tools and mindset.
+          I’m a passionate problem-solver who thrives on real-world challenges. I believe that every problem has a solution it is just about applying the right tools and mindset.
         </p>
 
         <p>
@@ -29,7 +29,7 @@ export default function AboutMe() {
         </p>
 
         <p>
-          🏆 <strong>Hackathon Winner:</strong> Winner of the <strong>Mercer | Mettl Limitless Hackathon'24</strong> for building <em>Sprout – The Pregnancy Helper</em>, a socially impactful solution.
+          🏆 <strong>Hackathon Winner:</strong> Winner of the <strong>Mercer | Mettl Limitless Hackathon 2024</strong> for building <em>Sprout – The Pregnancy Helper</em>, a socially impactful solution.
         </p>
 
         <p>
@@ -45,7 +45,7 @@ export default function AboutMe() {
         </p>
 
         <p>
-          I’m always eager to work in roles where I can combine <strong>data, design, and development</strong> to deliver high-impact, scalable solutions. Whether building new products, optimizing systems, or uncovering insights from data I'm driven by purpose, precision, and creativity.
+          I’m always eager to work in roles where I can combine <strong>data, design, and development</strong> to deliver high-impact, scalable solutions. Whether building new products, optimizing systems, or uncovering insights from data I am driven by purpose, precision, and creativity.
         </p>
       </div>
     </div>
