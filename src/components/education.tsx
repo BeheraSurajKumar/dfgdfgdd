@@ -22,7 +22,7 @@ export default function Education() {
             </span>
             <div className="flex flex-row justify-between items-center">
               <h3 className="text-lg font-semibold text-black">
-                Siksha 'O' Anusandhan University
+                Siksha &apos;O&apos; Anusandhan University
               </h3>
               <h3 className="text-lg font-semibold text-black">
                 Bhubaneswar
@@ -58,7 +58,7 @@ export default function Education() {
             </span>
             <div className="flex flex-row justify-between items-center">
               <h3 className="text-lg font-semibold text-black">
-                St. Xavier's High School
+                St. Xavier&apos;s High School
               </h3>
               <h3 className="text-lg font-semibold text-black">Jajpur</h3>
             </div>
