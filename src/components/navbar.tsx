@@ -5,16 +5,23 @@ import { Menu, X } from "lucide-react";
 import { useOnClickOutside } from "usehooks-ts";
 
 export default function NavBar() {
-  const ref = useRef<any>(null);
+  const menuRef = useRef(null);
+  const buttonRef = useRef(null);
 
   const [scrolled, setScrolled] = useState<boolean>(false);
   const [isOpen, setIsOpen] = useState<boolean>(false);
 
-  const toggleMenu = () => {
-    setIsOpen(!isOpen);
-  };
+  const closeMenu = () => setIsOpen(false);
 
-  useOnClickOutside(ref, toggleMenu);
+  // Close menu only if click is outside both menu and button
+  useOnClickOutside(menuRef, (event) => {
+    if (
+      buttonRef.current &&
+      !buttonRef.current.contains(event.target)
+    ) {
+      closeMenu();
+    }
+  });
 
   useEffect(() => {
     const handleScroll = () => {
@@ -31,6 +38,7 @@ export default function NavBar() {
         scrolled ? "bg-gray-300 text-black" : "bg-black text-white"
       }`}
     >
+      {/* Desktop Navigation */}
       <nav className="hidden md:flex relative z-50 flex-row justify-center gap-x-8">
         <Link href="#about-me">About Suraj</Link>
         <Link href="#education">Education</Link>
@@ -39,9 +47,11 @@ export default function NavBar() {
         <Link href="#projects">Projects</Link>
       </nav>
 
+      {/* Mobile Menu Button */}
       <div className="md:hidden flex items-center justify-end">
         <button
-          onClick={toggleMenu}
+          ref={buttonRef}
+          onClick={() => setIsOpen(!isOpen)}
           className={`p-2 focus:outline-none border rounded-md ${
             scrolled ? "border-black" : "border-white"
           }`}
@@ -50,37 +60,25 @@ export default function NavBar() {
         </button>
       </div>
 
-      <div className={`md:hidden ${isOpen ? "block" : "hidden"}`} ref={ref}>
+      {/* Mobile Navigation Menu */}
+      <div
+        ref={menuRef}
+        className={`md:hidden ${isOpen ? "block" : "hidden"} bg-black text-white mt-2 rounded-md shadow-lg`}
+      >
         <div className="py-2">
-          <Link
-            href="#about-me"
-            className="block py-2 px-4"
-            onClick={toggleMenu}
-          >
+          <Link href="#about-me" className="block py-2 px-4" onClick={closeMenu}>
             About me
           </Link>
-          <Link
-            href="#education"
-            className="block py-2 px-4"
-            onClick={toggleMenu}
-          >
+          <Link href="#education" className="block py-2 px-4" onClick={closeMenu}>
             Education
           </Link>
-          <Link
-            href="#experience"
-            className="block py-2 px-4"
-            onClick={toggleMenu}
-          >
+          <Link href="#experience" className="block py-2 px-4" onClick={closeMenu}>
             Experience
           </Link>
-          <Link href="#skills" className="block py-2 px-4" onClick={toggleMenu}>
+          <Link href="#skills" className="block py-2 px-4" onClick={closeMenu}>
             Skills
           </Link>
-          <Link
-            href="#projects"
-            className="block py-2 px-4"
-            onClick={toggleMenu}
-          >
+          <Link href="#projects" className="block py-2 px-4" onClick={closeMenu}>
             Projects
           </Link>
         </div>
